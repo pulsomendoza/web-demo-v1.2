@@ -423,6 +423,41 @@ img[src*="paladear.com.ar"]{clip-path:circle(39.5% at 50% 50%);background:transp
 .rubs .rub:not(.rub-u) b{min-width:0;white-space:nowrap}
 @media(max-width:600px){.rubs .rub:not(.rub-u){padding:0 10px 0 12px;gap:6px}.rubs .rub:not(.rub-u) b{font-size:clamp(.82rem,4.1vw,1.05rem);letter-spacing:0}.rub .ru-arr{width:30px!important;height:30px!important;font-size:1rem!important}}
 .rub .ru-arr{opacity:1;flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#ff5a14;color:#fff;display:grid;place-items:center;font:800 1.15rem Inter,system-ui,sans-serif;line-height:1}
+
+/* ===== ajustes inicio v3 ===== */
+.hero{min-height:204px}
+.hero .l{padding:24px 34px}
+.hero h1{font-size:clamp(1.9rem,4.3vw,3.06rem)}
+.hero .lead{font-size:.88rem}
+.pwm{width:min(100%,212px)}
+@media(max-width:860px){
+ .hero{min-height:0}
+ .hero .l{padding:15px 17px 4px;gap:7px}
+ .hero h1{font-size:31.3px}
+ .hero .lead{font-size:12.9px}
+ .hero .r{padding:35px 0 10px}
+ .hero .r .pwm,.pwm{width:102px}
+}
+@media(max-width:330px){.rubs .rub-u{padding:0 8px;gap:4px}.rub-u b{font-size:.95rem!important}.rub-u .ru-logo{height:.68rem!important}.rub-u .ru-go{width:32px!important;height:32px!important}.rub-u .ru-go svg{width:15px;height:15px}}
+/* flechas centradas y mas grandes */
+.rub-u .ru-go{width:46px;height:46px;padding:0!important;display:grid;place-items:center;border-radius:50%;font-size:0}
+.rub-u .ru-go svg{width:22px;height:22px}
+.rub .ru-arr{display:grid;place-items:center;font-size:0}
+.rub .ru-arr svg{width:20px;height:20px}
+@media(max-width:600px){.rub .ru-arr{width:36px!important;height:36px!important}.rub .ru-arr svg{width:18px;height:18px}.rub-u .ru-go{width:44px;height:44px}}
+@media(max-width:345px){.rub .ru-arr{width:30px!important;height:30px!important}.rub .ru-arr svg{width:16px;height:16px}.rub-u .ru-go{width:38px;height:38px}}
+/* accesos ofertas / combos */
+.tiles2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.atile{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:170px;padding:14px;border-radius:20px;text-decoration:none}
+.ao{background:var(--acc,#ff5a14);color:var(--ink)}.ac{background:var(--ink);color:#fff}
+.atile .aic{display:block;line-height:0;margin-bottom:8px}
+.atile h3{margin:0;font-size:clamp(1.35rem,6.4vw,1.75rem);line-height:1}
+.atile p{margin:6px 0 0;font-size:.8rem;font-weight:600;opacity:.85;line-height:1.25}
+.atile .arow{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.atile .apill{background:#fff;color:var(--ink);font-weight:800;font-size:.78rem;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.atile .aarr{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;color:#fff;background:var(--ink)}
+.ac .aarr{background:#ff5a14}
+@media(min-width:861px){.tiles2{max-width:640px}}
 </style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ff5a14"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pulso"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head><body>
 <div class="demo">Versión de prueba · productos y precios de ejemplo</div>
@@ -449,7 +484,7 @@ img[src*="paladear.com.ar"]{clip-path:circle(39.5% at 50% 50%);background:transp
  <div class="hero"><div class="l">  <h1 class="disp">Todo empieza <em>por vos</em></h1>
   <p class="lead">Elegí según lo que necesitás hoy y mandá el pedido por WhatsApp.</p></div>
   <div class="r"><div class="pwm" role="img" aria-label="Pulso"><i></i><i></i><i></i><b></b></div></div></div>
- <div class="sec" style="padding-top:12px"><div class="rubs" id="rubs"></div></div><div class="sec"><div class="sec-h"><div><h2 class="disp">Nuestros productos</h2></div><a class="more" href="#productos">Ver todos →</a></div><div class="grid" id="gridHome"></div></div><div class="sec"><div class="offer" id="offerBanner"></div></div><div class="sec"><div class="sec-h"><div><p class="eyebrow">Más convenientes</p><h2 class="disp">Combos y packs</h2></div><a class="more" href="#ofertas">Ver todas las ofertas →</a></div><div class="grid" id="gridCombosHome"></div></div><div class="sec"><div class="about"><div><p class="eyebrow">Quiénes somos</p>
+ <div class="sec" style="padding-top:12px"><div class="rubs" id="rubs"></div></div><div class="sec" style="padding-top:6px"><div class="tiles2" id="accesos"></div></div><div class="sec"><div class="about"><div><p class="eyebrow">Quiénes somos</p>
  <h2 class="disp" style="font-size:clamp(1.9rem,4.2vw,2.9rem);margin:8px 0 18px">Hecho en Mendoza, pensado para vos</h2>
  <p>Pulso nace con una idea simple: que comer bien sea fácil y rico. Armamos mixes de frutos secos, semillas y frutas para cada momento: fuerza para entrenar, relax para bajar un cambio, energía para arrancar o un dulce sin culpa.</p></div>
  <div class="panel"><span class="mk" role="img" aria-label="Pulso"></span><h3 class="disp">Seguinos en Instagram</h3><p>Novedades, mixes nuevos y promos en @tupulsoargentina.</p>
@@ -474,12 +509,20 @@ img[src*="paladear.com.ar"]{clip-path:circle(39.5% at 50% 50%);background:transp
 
  <!-- OFERTAS -->
  <section class="view" data-view="ofertas" hidden>
-  <div class="sec" style="padding-top:36px">
-    <div class="sec-h"><div><p class="eyebrow">Ofertas del mes</p><h2 class="disp">Combos y descuentos</h2></div></div>
-    <p class="eyebrow" style="margin-bottom:14px">Combos y packs</p>
+  <div class="sec" style="padding-top:20px">
+    <a class="back" href="#inicio">← Volver</a>
+    <div class="sec-h"><div><p class="eyebrow">Ofertas del mes</p><h2 class="disp">Productos con descuento</h2></div></div>
+    <div class="grid" id="gridOff"></div>
+  </div>
+ </section>
+
+ <!-- COMBOS Y PACKS -->
+ <section class="view" data-view="combos" hidden>
+  <div class="sec" style="padding-top:20px">
+    <a class="back" href="#inicio">← Volver</a>
+    <div class="sec-h"><div><p class="eyebrow">Más convenientes</p><h2 class="disp">Combos y packs</h2></div></div>
     <div class="grid" id="gridCombos"></div>
   </div>
-  <div class="sec"><p class="eyebrow" style="margin-bottom:14px">Productos con descuento</p><div class="grid" id="gridOff"></div></div>
  </section>
 
  <!-- FAVORITOS -->
@@ -643,10 +686,8 @@ function visible(){
 }
 function renderAll(){
   const off=P.filter(p=>p.oferta);
-  $("#rubs").innerHTML = Object.entries(RUB).map(([k,l])=>{ return k==="mixes" ? `<button class="rub rub-u" data-act="rubro-go" data-r="${k}" aria-label="${l}"><em class="ru-rings" aria-hidden="true"></em><b aria-hidden="true">Universo</b><i class="ru-logo" aria-hidden="true"></i><span class="ru-go" aria-hidden="true"><em>Entrar </em>→</span></button>` : `<button class="rub" data-act="rubro-go" data-r="${k}"><b>${l}</b><span class="ru-arr" aria-hidden="true">→</span></button>`; }).join("");
-  $("#offerBanner").innerHTML = `<div><h2 class="disp">Ofertas del mes</h2><p>${off.length} productos con descuento y ${COMBOS.length} combos para llevar más por menos.</p></div><a class="btn" href="#ofertas">Ver ofertas</a>`;
-  $("#gridCombosHome").innerHTML = COMBOS.map(comboHtml).join("");
-  $("#gridHome").innerHTML = P.filter(p=>p.tipo==="mix").slice(0,4).map(cardHtml).join("");
+  $("#rubs").innerHTML = Object.entries(RUB).map(([k,l])=>{ return k==="mixes" ? `<button class="rub rub-u" data-act="rubro-go" data-r="${k}" aria-label="${l}"><em class="ru-rings" aria-hidden="true"></em><b aria-hidden="true">Universo</b><i class="ru-logo" aria-hidden="true"></i><span class="ru-go" aria-hidden="true">${ARR}</span></button>` : `<button class="rub" data-act="rubro-go" data-r="${k}"><b>${l}</b><span class="ru-arr" aria-hidden="true">${ARR}</span></button>`; }).join("");
+  $("#accesos").innerHTML = `<a class="atile ao" href="#ofertas"><div><i class="aic">${ICO_TAG}</i><h3 class="disp">Ofertas del mes</h3><p>Productos con descuento</p></div><div class="arow"><span class="apill">${off.length?off.length+(off.length===1?" producto":" productos"):"Ver ofertas"}</span><span class="aarr" aria-hidden="true">${ARR}</span></div></a><a class="atile ac" href="#combos"><div><i class="aic">${ICO_BOX}</i><h3 class="disp">Combos y packs</h3><p>Llevá más por menos</p></div><div class="arow"><span class="apill">${COMBOS.length} packs</span><span class="aarr" aria-hidden="true">${ARR}</span></div></a>`;
   $("#chips").innerHTML = [["todos","Todo"],...Object.entries(RUB)].map(([k,l])=>`<button class="chip${k==="mixes"?" or":""}" data-act="rubro-chip" data-r="${k}" aria-pressed="${state.rubro===k&&state.goal==="todos"}">${l}</button>`).join("") + (state.goal!=="todos"?`<button class="chip" data-act="reset" aria-pressed="true">${(G.find(g=>g.id===state.goal)||{}).t} ✕</button>`:"");
   $("#grid").innerHTML = gridGrouped(visible(),`<div class="empty"><p>No encontramos productos con ese filtro.</p><button class="btn alt" data-act="reset">Ver todos</button></div>`);
   $("#gridCombos").innerHTML = COMBOS.map(comboHtml).join("");
@@ -654,10 +695,10 @@ function renderAll(){
     $("#uchips").innerHTML = `<button type="button" class="usel" data-act="utoggle" aria-expanded="${state.uopen}" aria-haspopup="listbox"><span>${state.sub?`Objetivo: <b>${cur[1]}</b>`:"Elegí tu objetivo"}</span><span class="car" aria-hidden="true">▾</span></button>`+(state.uopen?`<div class="uopts" role="listbox">${opts.map(([id,t,c])=>`<button type="button" class="uopt" role="option" data-act="usub" data-goal="${id||""}" aria-pressed="${(state.sub||null)===id}">${c?`<i class="udot" style="background:${c}"></i>`:""}${t}</button>`).join("")}</div>`:""); }
   const sg=G.find(g=>g.id===state.sub), um=P.filter(p=>p.rubro==="mixes"&&(!sg||sg.ids.includes(p.id)));
   $("#gridU").innerHTML = um.map(cardHtml).join("")||`<div class="empty"><p>Todavía no hay mixes para este objetivo.</p></div>`;
-  $("#gridOff").innerHTML = off.map(cardHtml).join("");
+  $("#gridOff").innerHTML = off.map(cardHtml).join("")||`<div class="empty"><p>Por ahora no hay productos con descuento.</p><a class="btn" href="#combos">Ver combos y packs</a></div>`;
   const favs=P.filter(p=>state.favs.has(p.id));
   $("#gridFav").innerHTML = gridOf(favs,cardHtml,`<div class="empty"><p>Todavía no guardaste favoritos. Tocá el corazón en cualquier producto.</p><a class="btn" href="#productos">Ver productos</a></div>`);
-  $("#bOf").textContent = off.length+COMBOS.length; $("#bFav").textContent = favs.length||"";
+  $("#bOf").textContent = off.length||""; $("#bFav").textContent = favs.length||"";
   renderTable(); renderCart();
 }
 function renderTable(){
@@ -713,7 +754,7 @@ function askPrice(id,g){ const p=byId(id); window.open(`https://wa.me/${CONFIG.w
 function addItem(k,label){ state.cart[k]=(state.cart[k]||0)+1; renderAll(); toast(label+" sumado al carrito"); }
 
 /* ---------- views / routing ---------- */
-const VIEWS=["inicio","productos","ofertas","favoritos","lista","universo"];
+const VIEWS=["inicio","productos","ofertas","favoritos","lista","universo","combos"];
 function route(){
   let v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"inicio"; state.view=v;
   document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.view!==v);
@@ -757,6 +798,7 @@ $("#q").addEventListener("input",e=>{ state.q=e.target.value; state.goal="todos"
 $("#who").addEventListener("input",renderCart);
 
 
+const ARR='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>', ICO_TAG='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg>', ICO_BOX='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg>';
 /* ===== Lista de precios en PDF (se genera en el celular al tocar el boton) ===== */
 function loadJsPdf(){ return window.jspdf ? Promise.resolve() : new Promise((ok,fail)=>{ const sc=document.createElement("script"); sc.src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"; sc.onload=ok; sc.onerror=()=>fail(new Error("jspdf")); document.head.appendChild(sc); }); }
 function logoPng(){ return new Promise(ok=>{ const im=new Image(); im.onload=()=>{ const c=document.createElement("canvas"); c.width=im.naturalWidth; c.height=im.naturalHeight; const x=c.getContext("2d"); x.drawImage(im,0,0); x.globalCompositeOperation="source-in"; x.fillStyle="#12161b"; x.fillRect(0,0,c.width,c.height); ok({url:c.toDataURL("image/png"),r:c.width/c.height}); }; im.onerror=()=>ok(null); im.src=IMG.logo; }); }
