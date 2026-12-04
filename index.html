@@ -460,6 +460,8 @@ img[src*="paladear.com.ar"]{clip-path:circle(39.5% at 50% 50%);background:transp
 @media(min-width:861px){.tiles2{max-width:640px}}
 
 .rubs{display:block}.rubs .rub-u{width:100%;margin-bottom:12px}
+.cat-dots{display:none}
+@media(max-width:640px){.cat-dots{display:flex;justify-content:center;gap:7px;margin:-6px 0 6px}.cat-dots i{width:8px;height:8px;border-radius:99px;background:#cfd4db;transition:width .25s,background .25s}.cat-dots i.on{width:26px;background:var(--acc)}}
 /* ===== tarjetas de categoria ===== */
 .cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:6px}
 .cat-card{position:relative;display:flex;align-items:center;justify-content:space-between;height:138px;padding:18px;background:var(--surface,#fff);border:1.5px solid var(--line);border-radius:20px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;overflow:hidden;transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .25s,box-shadow .25s}
@@ -506,7 +508,7 @@ img[src*="paladear.com.ar"]{clip-path:circle(39.5% at 50% 50%);background:transp
  <div class="hero"><div class="l">  <h1 class="disp">Todo empieza <em>por vos</em></h1>
   <p class="lead">Elegí según lo que necesitás hoy y mandá el pedido por WhatsApp.</p></div>
   <div class="r"><div class="pwm" role="img" aria-label="Pulso"><i></i><i></i><i></i><b></b></div></div></div>
- <div class="sec" style="padding-top:12px"><div class="rubs" id="rubs"></div><div class="cat-grid" id="cats" role="list"></div></div><div class="sec" style="padding-top:6px"><div class="tiles2" id="accesos"></div></div><div class="sec"><div class="about"><div><p class="eyebrow">Quiénes somos</p>
+ <div class="sec" style="padding-top:12px"><div class="rubs" id="rubs"></div><div class="cat-grid" id="cats" role="list"></div><div class="cat-dots" id="catdots" aria-hidden="true"></div></div><div class="sec" style="padding-top:6px"><div class="tiles2" id="accesos"></div></div><div class="sec"><div class="about"><div><p class="eyebrow">Quiénes somos</p>
  <h2 class="disp" style="font-size:clamp(1.9rem,4.2vw,2.9rem);margin:8px 0 18px">Hecho en Mendoza, pensado para vos</h2>
  <p>Pulso nace con una idea simple: que comer bien sea fácil y rico. Armamos mixes de frutos secos, semillas y frutas para cada momento: fuerza para entrenar, relax para bajar un cambio, energía para arrancar o un dulce sin culpa.</p></div>
  <div class="panel"><span class="mk" role="img" aria-label="Pulso"></span><h3 class="disp">Seguinos en Instagram</h3><p>Novedades, mixes nuevos y promos en @tupulsoargentina.</p>
@@ -710,6 +712,8 @@ function renderAll(){
   const off=P.filter(p=>p.oferta);
   $("#rubs").innerHTML = `<button class="rub rub-u" data-act="rubro-go" data-r="mixes" aria-label="Universo Pulso"><em class="ru-rings" aria-hidden="true"></em><b aria-hidden="true">Universo</b><i class="ru-logo" aria-hidden="true"></i><span class="ru-go" aria-hidden="true">${ARR}</span></button>`;
   $("#cats").innerHTML = CATS.map(c=>`<button type="button" role="listitem" class="cat-card" data-act="rubro-go" data-r="${c.k}"><span class="cat-info"><span><b class="cat-title disp">${c.t}</b><span class="cat-sub">${c.s}</span></span><span class="cat-cta">Ver todo<span class="cat-arrow" aria-hidden="true">${ARR}</span></span></span><span class="cat-media"><img src="${c.img||IMG[c.k]}" alt="" loading="lazy"></span></button>`).join("");
+  $("#catdots").innerHTML=CATS.map((_,i)=>'<i'+(i?'':' class="on"')+'></i>').join("");
+  (function(){const g=$("#cats"),d=$("#catdots");if(!g||g._dots)return;g._dots=1;g.addEventListener("scroll",()=>{const c=g.children;if(c.length<2)return;let k=Math.round(g.scrollLeft/(c[1].offsetLeft-c[0].offsetLeft));if(g.scrollLeft+g.clientWidth>=g.scrollWidth-4)k=c.length-1;[...d.children].forEach((e,n)=>e.classList.toggle("on",n===k))},{passive:true})})();
   $("#accesos").innerHTML = `<a class="atile ao" href="#ofertas"><div><i class="aic">${ICO_TAG}</i><h3 class="disp">Ofertas del mes</h3><p>Productos con descuento</p></div><div class="arow"><span class="apill">${off.length?off.length+(off.length===1?" producto":" productos"):"Ver ofertas"}</span><span class="aarr" aria-hidden="true">${ARR}</span></div></a><a class="atile ac" href="#combos"><div><i class="aic">${ICO_BOX}</i><h3 class="disp">Combos y packs</h3><p>Llevá más por menos</p></div><div class="arow"><span class="apill">${COMBOS.length} packs</span><span class="aarr" aria-hidden="true">${ARR}</span></div></a>`;
   $("#chips").innerHTML = [["todos","Todo"],...Object.entries(RUB)].map(([k,l])=>`<button class="chip${k==="mixes"?" or":""}" data-act="rubro-chip" data-r="${k}" aria-pressed="${state.rubro===k&&state.goal==="todos"}">${l}</button>`).join("") + (state.goal!=="todos"?`<button class="chip" data-act="reset" aria-pressed="true">${(G.find(g=>g.id===state.goal)||{}).t} ✕</button>`:"");
   $("#grid").innerHTML = gridGrouped(visible(),`<div class="empty"><p>${["dulce","granolas"].includes(state.rubro)?"Pronto vas a encontrar acá productos de "+RUB[state.rubro]+".":"No encontramos productos con ese filtro."}</p><button class="btn alt" data-act="reset">Ver todos</button></div>`);
