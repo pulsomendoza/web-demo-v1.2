@@ -484,6 +484,13 @@ img[src*="paladear.com.ar"]{clip-path:circle(39.5% at 50% 50%);background:transp
 .atile .apill{font-size:.64rem;padding:4px 8px}
 .atile .aarr{width:31px;height:31px}.atile .aarr svg{width:15px;height:15px}
 @media(min-width:861px){.atile{min-height:122px}}
+/* ===== accesos -15% alto + texto a ancho ===== */
+.atile{container-type:inline-size;min-height:126px;padding:11px 14px;gap:4px}
+.atile h3{font-size:min(15.2cqw,1.75rem);white-space:nowrap}
+.atile p{font-size:min(7.9cqw,.85rem);white-space:nowrap}
+.atile .apill{font-size:min(7.4cqw,.8rem)}
+.atile .aic{margin-bottom:3px}
+@media(min-width:861px){.atile{min-height:104px;padding:10px 14px}.atile h3{font-size:1.35rem}.atile p{font-size:.72rem}.atile .aic svg{width:18px;height:18px}.atile .aarr{width:28px;height:28px}}
 /* ===== tarjetas de categoria ===== */
 .cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:6px}
 .cat-card{position:relative;display:flex;align-items:center;justify-content:space-between;height:138px;padding:18px;background:var(--surface,#fff);border:1.5px solid var(--line);border-radius:20px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;overflow:hidden;transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .25s,box-shadow .25s}
