@@ -462,6 +462,9 @@ img[src*="paladear.com.ar"]{clip-path:circle(39.5% at 50% 50%);background:transp
 .rubs{display:block}.rubs .rub-u{width:100%;margin-bottom:12px}
 .cat-dots{display:none}
 @media(max-width:640px){.cat-dots{display:flex;justify-content:center;gap:7px;margin:-6px 0 6px}.cat-dots i{width:8px;height:8px;border-radius:99px;background:#cfd4db;transition:width .25s,background .25s}.cat-dots i.on{width:26px;background:var(--acc)}}
+.igrow{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:#fff;border-radius:20px;padding:14px 14px 14px 20px;text-decoration:none;box-shadow:0 5px 0 #000}.igl{display:flex;align-items:center;gap:12px;min-width:0}.igi{color:var(--acc);display:flex}.igrow b{display:block;font-size:1.45rem;line-height:1;text-transform:uppercase}.igrow small{font:500 13px Inter,sans-serif;color:#aab0b8}.iga{width:44px;height:44px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#fff;flex:none}
+@media(max-width:860px){.about{display:flex;flex-direction:column;align-items:stretch;gap:22px}.about>.igrow{order:-1}}
+@media(min-width:861px){.about{align-items:center}}
 /* ===== tarjetas de categoria ===== */
 .cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:6px}
 .cat-card{position:relative;display:flex;align-items:center;justify-content:space-between;height:138px;padding:18px;background:var(--surface,#fff);border:1.5px solid var(--line);border-radius:20px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;overflow:hidden;transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .25s,box-shadow .25s}
@@ -511,8 +514,7 @@ img[src*="paladear.com.ar"]{clip-path:circle(39.5% at 50% 50%);background:transp
  <div class="sec" style="padding-top:12px"><div class="rubs" id="rubs"></div><div class="cat-grid" id="cats" role="list"></div><div class="cat-dots" id="catdots" aria-hidden="true"></div></div><div class="sec" style="padding-top:6px"><div class="tiles2" id="accesos"></div></div><div class="sec"><div class="about"><div><p class="eyebrow">Quiénes somos</p>
  <h2 class="disp" style="font-size:clamp(1.9rem,4.2vw,2.9rem);margin:8px 0 18px">Hecho en Mendoza, pensado para vos</h2>
  <p>Pulso nace con una idea simple: que comer bien sea fácil y rico. Armamos mixes de frutos secos, semillas y frutas para cada momento: fuerza para entrenar, relax para bajar un cambio, energía para arrancar o un dulce sin culpa.</p></div>
- <div class="panel"><span class="mk" role="img" aria-label="Pulso"></span><h3 class="disp">Seguinos en Instagram</h3><p>Novedades, mixes nuevos y promos en @tupulsoargentina.</p>
- <a class="btn" href="https://instagram.com/tupulsoargentina" target="_blank" rel="noopener">Ir a Instagram</a></div></div></div></section>
+ <a class="igrow" href="https://instagram.com/tupulsoargentina" target="_blank" rel="noopener"><span class="igl"><span class="igi"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></span><span><b class="disp">Seguinos en Instagram</b><small>@tupulsoargentina</small></span></span><span class="iga"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></div></section>
  <!-- UNIVERSO PULSO -->
  <section class="view" data-view="universo" hidden>
   <div class="sec" style="padding-top:20px">
@@ -568,12 +570,7 @@ img[src*="paladear.com.ar"]{clip-path:circle(39.5% at 50% 50%);background:transp
  </section>
 
 </div>
-<footer>
-  <div class="ft">
-    <div><span class="logo" role="img" aria-label="Pulso"></span><p>Todo empieza por vos · Hecho en Mendoza</p></div>
-    <nav aria-label="Pie"><a href="#productos">Productos</a><a href="#ofertas">Ofertas</a><a href="#lista">Precios</a><a href="https://instagram.com/tupulsoargentina" target="_blank" rel="noopener">Instagram</a></nav>
-  </div>
-</footer>
+
 
 <div class="veil" id="veil" hidden></div>
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Detalle del producto" hidden></aside>
@@ -881,8 +878,8 @@ renderCart();})();
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script><script>
 (function(){var mq=matchMedia("(max-width:860px)"),s=document.querySelector(".hdr .search"),hin=document.querySelector(".hdr-in"),wrap=document.querySelector(".wrap");
 function place(){var q=document.getElementById("q"),had=document.activeElement===q,pos=q.selectionStart;
- if(!mq.matches){if(s.parentNode!==hin)hin.insertBefore(s,hin.querySelector(".cartbtn"));}
- else{var v=document.querySelector(".view:not([hidden])");if(v.dataset.view==="inicio"){var h=v.querySelector(".hero");if(h.nextElementSibling!==s)h.after(s);}else if(v.previousElementSibling!==s)v.before(s);}
+ if(!mq.matches){s.style.display="";if(s.parentNode!==hin)hin.insertBefore(s,hin.querySelector(".cartbtn"));}
+ else{var v=document.querySelector(".view:not([hidden])");if(v.dataset.view==="inicio"){s.style.display="none";}else{s.style.display="";if(v.previousElementSibling!==s)v.before(s);}}
  if(had){q.focus();try{q.setSelectionRange(pos,pos)}catch(e){}}}
 addEventListener("hashchange",place);mq.addEventListener("change",place);place();})();
 </script></body></html>
