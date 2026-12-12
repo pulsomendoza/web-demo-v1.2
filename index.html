@@ -98,8 +98,14 @@ a{color:inherit}
 .empty{grid-column:1/-1;padding:44px 24px;border:2px dashed var(--line);border-radius:var(--r);text-align:center;color:var(--muted);display:flex;flex-direction:column;gap:16px;align-items:center}
 .combo .mosaic{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#000;aspect-ratio:4/3}
 .combo .mosaic img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:auto}
-.combo .mosaic.n1{grid-template-columns:1fr}
-.combo .mosaic.n3 img:last-child{grid-column:1/-1}
+.combo .mosaic:not(.two){grid-template-columns:repeat(12,1fr);grid-auto-rows:1fr}
+.combo .mosaic.n1 img{grid-column:span 12}
+.combo .mosaic.n2 img,.combo .mosaic.n4 img{grid-column:span 6}
+.combo .mosaic.n3 img{grid-column:span 6}.combo .mosaic.n3 img:last-child{grid-column:span 12}
+.combo .mosaic.n5 img{grid-column:span 4}.combo .mosaic.n5 img:nth-child(n+4){grid-column:span 6}
+.combo .mosaic.n6 img{grid-column:span 4}
+.combo .mosaic.n7 img{grid-column:span 3}.combo .mosaic.n7 img:nth-child(n+5){grid-column:span 4}
+.combo .mosaic.n8 img{grid-column:span 3}
 .combo .mosaic.two{position:relative;display:block}
 .combo .mosaic.two img{position:absolute;width:68%;height:auto;aspect-ratio:4/3;border-radius:12px;box-shadow:0 14px 28px -10px rgba(0,0,0,.7)}
 .combo .mosaic.two img:first-child{left:5%;top:7%}
@@ -727,10 +733,10 @@ function cardHtml(p){
     </div></article>`;
 }
 function comboHtml(c){
-  const imgs=c.items.slice(0,4).map(([id,g])=>`<img src="${IMG[byId(id).img[g]]}" alt="">`).join("");
+  const imgs=c.items.slice(0,8).map(([id,g])=>`<img src="${IMG[byId(id).img[g]]}" alt="">`).join("");
   const two=c.items.length===2, bg=two?`style="background:linear-gradient(135deg,${byId(c.items[0][0]).color},${byId(c.items[1][0]).color})"`:"";
   return `<article class="card combo" data-combo="${c.id}">
-    <div class="media"><div class="mosaic ${two?"two":""} n${Math.min(c.items.length,4)}" ${bg}>${imgs}</div>${comboDto(c)>0?`<span class="badge">-${comboDto(c)}%</span>`:""}</div>
+    <div class="media"><div class="mosaic ${two?"two":""} n${Math.min(c.items.length,8)}" ${bg}>${imgs}</div>${comboDto(c)>0?`<span class="badge">-${comboDto(c)}%</span>`:""}</div>
     <div class="cbody"><p class="kicker">Combo</p><h3 class="disp">${c.nombre}</h3>
       <p class="parts">${c.desc}</p>
       <div class="buy"><div class="price"><b>${money(comboPrice(c))}</b>${comboBase(c)>comboPrice(c)?`<s>${money(comboBase(c))}</s>`:""}</div><button class="add" data-act="add-combo">Agregar</button></div></div></article>`;
